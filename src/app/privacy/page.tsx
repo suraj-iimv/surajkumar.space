@@ -2,15 +2,16 @@ import { generatePageMetadata } from "@/lib/metadata";
 import PageTransition from "@/components/layout/PageTransition";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import BackLink from "@/components/ui/BackLink";
+import { profile } from "@/config/site";
 
 export const metadata = generatePageMetadata({
-  title: "Privacy",
+  title: "Privacy Policy",
   description:
-    "Privacy observations and data practices for a calm, performance-aware digital environment.",
+    "What this website collects, why, and who else handles it.",
 });
 
-export default function PrivacyPage() {
-  const lastUpdated = "May 15, 2026";
+export default function Page() {
+  const lastUpdated = "December 3, 2026";
 
   return (
     <PageTransition>
@@ -21,25 +22,25 @@ export default function PrivacyPage() {
               <BackLink href="/" label="Back to Home" />
             </div>
           </ScrollReveal>
-          
+
           <ScrollReveal>
             <div className="max-w-3xl mb-16 md:mb-24">
               <p className="text-xs uppercase tracking-[0.2em] text-content-tertiary mb-6">
-                Commitments
+                Legal
               </p>
               <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-content-primary mb-6">
                 Privacy Policy
               </h1>
               <p className="text-xs text-content-tertiary font-mono">
-                Last Updated: {lastUpdated}
+                Last updated: {lastUpdated}
               </p>
             </div>
           </ScrollReveal>
 
           <ScrollReveal>
             <div className="prose mb-16 md:mb-24">
-              <p className="text-lg text-content-secondary leading-relaxed italic">
-                This ecosystem is built on a foundation of clarity and restraint. That philosophy extends to how data is handled. This policy outlines our commitment to transparency, ensuring that as the platform evolves, your privacy remains a primary architectural consideration.
+              <p className="text-lg text-content-secondary leading-relaxed">
+                This is a personal portfolio website run by Suraj Kumar. It collects very little. This page explains exactly what, and who else handles it.
               </p>
             </div>
           </ScrollReveal>
@@ -47,61 +48,38 @@ export default function PrivacyPage() {
           <ScrollReveal>
             <div className="prose">
               <section className="mb-12">
-                <h3>Information Collection</h3>
-                <p>
-                  We believe in minimal data collection. Most of this ecosystem is accessible without providing any personal information. We only collect data that is strictly necessary for providing specific services or improving the overall user experience.
-                </p>
+                <h3>What I collect</h3>
+                <p><strong>Contact form.</strong> If you use the contact form, I receive your name, email address and message. I use them only to reply to you. The message is sent by email through Resend. I do not add you to any list.</p>
               </section>
-
               <section className="mb-12">
-                <h3>Analytics & Usage Data</h3>
-                <p>
-                  To understand how visitors interact with the site and to optimize performance, we use lightweight analytics services (such as Vercel Analytics). These tools collect non-identifiable information like page views, device types, and approximate geographic location. This data is used exclusively to refine the ecosystem's architecture and content strategy.
-                </p>
+                <h3>Analytics</h3>
+                <p>The site uses Vercel Analytics to count page views and see roughly which country and device type visitors use. It does not use advertising cookies and is not used to identify you personally.</p>
               </section>
-
               <section className="mb-12">
-                <h3>Cookies</h3>
-                <p>
-                  We use cookies to ensure the site functions correctly and to remember your preferences. These are small text files stored on your device that help us provide a seamless and stable experience. You can manage or disable cookies through your browser settings, though some features of the site may rely on them.
-                </p>
+                <h3>Data stored in your browser</h3>
+                <p>The light or dark theme you choose is saved in your browser. The Usage Pace tool saves your entries in your browser&apos;s local storage only. Nothing from it is sent to me or to any server. Clearing your site data removes it.</p>
               </section>
-
               <section className="mb-12">
-                <h3>Advertising & Monetization</h3>
-                <p>
-                  This platform includes a dedicated Lab for researching monetization systems. Future integrations—including Google AdSense—may use cookies or similar technologies to personalize content, measure advertising performance, and ensure ecosystem sustainability. 
-                </p>
-                <p>
-                  These third-party providers may collect information about your visits to this and other websites to provide relevant advertisements. We prioritize providers that respect user choice and maintain high standards for data privacy.
-                </p>
+                <h3>Demo tools that use AI</h3>
+                <p>The Country Capital and Movie App demos send what you type to a small backend hosted on Render. It passes the text to an AI provider (OpenRouter) to generate a reply. Please do not enter personal or sensitive information into these tools. I do not keep the text on purpose, but the hosting and AI providers may log requests under their own policies.</p>
               </section>
-
               <section className="mb-12">
-                <h3>Third-Party Services</h3>
-                <p>
-                  We leverage trusted third-party providers for hosting (Vercel), analytics, and experimental features. Each of these services maintains its own privacy policy and data handling standards. We only partner with providers that align with our commitment to security and transparency.
-                </p>
+                <h3>Advertising</h3>
+                <p>No ads are shown on this site at the moment. The site contains a Google AdSense verification tag only. If I turn ads on later, I will update this page first to explain what changes.</p>
               </section>
-
               <section className="mb-12">
-                <h3>Data Protection</h3>
-                <p>
-                  We implement appropriate technical and organizational measures to protect your data from unauthorized access, loss, or misuse. Our systems are designed with security-first principles to ensure the integrity of the ecosystem.
-                </p>
+                <h3>Other services</h3>
+                <p>The site is hosted by Vercel. These providers have their own privacy policies: Vercel, Resend, Render and OpenRouter.</p>
               </section>
-
               <section className="mb-12">
-                <h3>Contact Information</h3>
-                <p>
-                  If you have any questions about this policy or our data practices, please reach out via the <a href="/contact">contact page</a>.
-                </p>
+                <h3>Your choices</h3>
+                <p>You can ask me to delete a message you sent through the contact form, or ask what I hold about you, by emailing me.</p>
               </section>
-
               <section className="mb-12 pt-12 border-t border-border">
-                <h3>Future Updates</h3>
+                <h3>Contact</h3>
                 <p>
-                  As the ecosystem evolves and new experiments are introduced, this policy may be updated. We encourage you to review this page periodically to stay informed about our commitment to your privacy.
+                  Questions about this page? Email{" "}
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>.
                 </p>
               </section>
             </div>

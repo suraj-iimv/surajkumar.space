@@ -18,11 +18,11 @@ export const profile = {
   // One-line introduction (home page hero)
   headline: "MBA student exploring consulting, strategy and AI.",
   summary:
-    "I'm an MBA student at IIM Visakhapatnam. I like breaking down messy problems, and I build small AI tools to test ideas for myself.",
+    "I'm an MBA student at IIM Visakhapatnam with over two years of enterprise data and database experience at Cognizant. I like breaking down messy problems, and I build small AI tools to test ideas for myself.",
 
   // Photo and resume — add later (see notes above)
   photoUrl: null as string | null,
-  resumeUrl: null as string | null,
+  resumeUrl: "/Suraj-Kumar-Resume.pdf" as string | null,
 
   education: [
     {
@@ -31,12 +31,38 @@ export const profile = {
       period: "2025 – 2027",
       note: "",
     },
-    // Add earlier education here, for example:
-    // { school: "College name", degree: "B.Tech / B.Com ...", period: "2021 – 2025", note: "" },
+    {
+      school: "Heritage Institute of Technology",
+      degree: "B.Tech, Mechanical Engineering",
+      period: "2018 – 2022",
+      note: "CGPA 8.39 / 10",
+    },
   ],
 
   // Work, internships, leadership roles. Leave empty until you add them.
-  experience: [] as {
+  experience: [
+    {
+      role: "Sales & Digital Marketing Intern",
+      organisation: "Woxen Digital",
+      period: "Apr 2026 – May 2026",
+      summary:
+        "Managed lead generation and nurturing, bringing in over ₹15,000 from qualified leads. Ran a SWOT analysis and benchmarked 5 competitors, and engaged 250+ prospective learners through social media.",
+    },
+    {
+      role: "Programmer Analyst",
+      organisation: "Cognizant",
+      period: "Feb 2023 – Jun 2025",
+      summary:
+        "Ran database operations for enterprise applications. Led a migration of 1000+ data components with zero data loss, automated workflows with Azure Data Factory (about 30 hours saved a month) and cut infrastructure costs by about 15%.",
+    },
+    {
+      role: "Intern",
+      organisation: "Cognizant",
+      period: "Feb 2022 – Aug 2022",
+      summary:
+        "Optimised 100+ SQL queries (about 20% faster reporting) and built Python and SQL dashboards for KPI tracking.",
+    },
+  ] as {
     role: string;
     organisation: string;
     period: string;

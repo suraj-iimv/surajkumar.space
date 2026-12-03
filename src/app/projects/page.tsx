@@ -25,8 +25,9 @@ export default function ProjectsPage() {
                 Projects
               </h1>
               <p className="text-lg text-content-secondary leading-relaxed">
-                Small AI tools I built to learn how they work. Each page explains
-                the problem, how it works, and what I learned.
+                Small tools I built to learn how AI works. Each page explains the
+                problem, how it works and what I learned. Projects marked
+                Archived no longer have a live demo.
               </p>
             </div>
           </ScrollReveal>

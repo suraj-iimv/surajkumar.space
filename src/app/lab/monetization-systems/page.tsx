@@ -48,7 +48,7 @@ export default function MonetizationLabPage() {
 
       <SystemNotes>
         <p>
-          The architecture focuses on <strong>Isolation & Reversibility</strong>—a core ecosystem tenet detailed in our <Link href="/writing/why-reversible-architecture-matters-in-early-systems">Foundational Essay</Link>. Every monetization component is sandboxed to ensure that third-party scripts never block the main thread or impact core vitals like LCP and CLS.
+          The architecture focuses on <strong>Isolation & Reversibility</strong>. Every monetization component is sandboxed to ensure that third-party scripts never block the main thread or impact core vitals like LCP and CLS.
         </p>
         <ul>
           <li><strong>Isolated Integration</strong>: Ad scripts are loaded via non-blocking, asynchronous pipelines.</li>

@@ -71,6 +71,8 @@ export function getAllProjects(): Project[] {
     .map((slug) => getProjectBySlug(slug))
     .filter((p): p is Project => p !== null)
     .sort((a, b) => {
+      if (a.status === "archived" && b.status !== "archived") return 1;
+      if (a.status !== "archived" && b.status === "archived") return -1;
       if (a.featured && !b.featured) return -1;
       if (!a.featured && b.featured) return 1;
       return parseInt(b.year) - parseInt(a.year);
@@ -132,6 +134,7 @@ export function getArticleBySlug(slug: string): Article | null {
 
     const fileContents = fs.readFileSync(mdxPath, "utf8");
     const { data, content } = matter(fileContents);
+    if (!data.published) return null;
     const stats = readingTime(content);
 
     return {
