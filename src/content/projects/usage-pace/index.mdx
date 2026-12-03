@@ -1,0 +1,43 @@
+---
+title: "Usage Pace"
+description: "A small tracker that compares weekly usage against an even pace, estimates what a full session costs, and shows whether the week is still reachable."
+tags: ["Vanilla JS", "SVG Charts", "localStorage"]
+status: "live"
+type: "embedded"
+featured: true
+liveUrl: "/usage-pace"
+image: "/images/projects/usage-pace.png"
+year: "2026"
+---
+
+<CaseStudyOverview>
+Usage Pace answers one question: am I using my weekly allowance too fast or too slowly? You log a session percentage and a weekly percentage a few times a day, and the tool turns those readings into a pace ring, a weekly chart, a daily bar chart and a short plain-language verdict.
+</CaseStudyOverview>
+
+<CaseStudyArchitecture>
+The tool is a single self-contained page with no backend. It is served inside an isolated frame so its own styles never touch the rest of the site.
+
+<ArchitectureCallout>
+  All data stays in the visitor's browser. Entries are written to local storage, nothing is sent to a server, and clearing site data removes them.
+</ArchitectureCallout>
+</CaseStudyArchitecture>
+
+<CaseStudyDecisions>
+### Measuring the cost of a session
+Readings from the same session are grouped, and the change in weekly percentage is divided by the change in session percentage. The result is an estimate of how much of the week one full session costs, shown with a range that narrows as more data arrives.
+
+<TechnicalHighlight title="Honest uncertainty">
+  Early estimates are labelled "Too early" and shown as a range rather than a single number. The prediction check re-predicts each measured session from the others, so the formula has to prove itself against real data.
+</TechnicalHighlight>
+
+### Fixed weekly reset
+The week boundary is hard-coded to Saturday at 4:30 AM IST, matching the schedule the tool was built for.
+</CaseStudyDecisions>
+
+<CaseStudyLessons>
+Starting from a prototype that saved itself through its host platform, the main work was replacing that storage with plain local storage and removing a screenshot-reading feature that depended on an AI service.
+</CaseStudyLessons>
+
+<CaseStudyFuture>
+Possible next steps are syncing entries between devices through a small API, importing and exporting entries, and a configurable reset time.
+</CaseStudyFuture>
