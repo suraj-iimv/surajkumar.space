@@ -22,7 +22,7 @@ export const profile = {
 
   // Photo and resume — add later (see notes above)
   photoUrl: null as string | null,
-  resumeUrl: "/Suraj-Kumar-Resume.pdf" as string | null,
+  resumeUrl: null as string | null,
 
   education: [
     {
