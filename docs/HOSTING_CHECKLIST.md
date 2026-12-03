@@ -9,6 +9,7 @@ Where each part of the site lives. Found by reading GitHub and the live site's c
 | Movie app backend | `movie-app-api` (FastAPI) | Render: `movie-app-api-erdu.onrender.com` | Address confirmed from live site code; **not tested** |
 | Hate Speech Detector | `hate-speech-agent` (Streamlit + transformers/torch), probably | Site links to `hate-speech-detector.vercel.app`, which is NOT in your Vercel account | **Unknown / unverified** |
 | Mood Movie Agent | No repository found | Site links to `mood-movie-agent.vercel.app`, NOT in your Vercel account | **Unknown / unverified** |
+| Daily Casebook | Claude artifact (not on GitHub) | Showcase page only; add `liveUrl` in `src/content/projects/daily-casebook/index.mdx` once the artifact is shared publicly | Link pending |
 | Old prototype | `country-capital` (Streamlit) | Not used by the website | Can be ignored |
 | Contact form email | (inside the website) | Resend (env var `RESEND_API_KEY`) to surajkr.iimv@gmail.com | Send a test message |
 
