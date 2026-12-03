@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getAllProjects, getAllArticles } from "@/lib/mdx";
+import { siteConfig } from "@/lib/metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://surajkumar.dev";
+  const baseUrl = siteConfig.url;
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },

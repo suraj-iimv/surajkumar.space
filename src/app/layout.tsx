@@ -25,6 +25,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://surajkumar.space"),
+  alternates: { canonical: "/" },
   title: {
     default: "Suraj Kumar — Thoughtful Systems & Research",
     template: "%s — Suraj Kumar",
@@ -37,11 +39,13 @@ export const metadata: Metadata = {
       "Thoughtful systems architecture, modular workflows, and foundational technical discovery.",
     url: "https://surajkumar.space",
     siteName: "Suraj Kumar",
+    images: [{ url: "/og-default.png", width: 1200, height: 630 }],
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/og-default.png"],
     title: "Suraj Kumar — Thoughtful Systems & Research",
     description:
       "Thoughtful systems architecture, modular workflows, and foundational technical discovery.",

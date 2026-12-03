@@ -36,7 +36,7 @@ export interface MonetizationConfig {
 }
 
 export const MONETIZATION_CONFIG: MonetizationConfig = {
-  enabled: true,
+  enabled: false, // Ads are paused until the site has steady traffic and original content
   experimentMode: true,
   activeProvider: 'placeholder',
 
