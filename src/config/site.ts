@@ -35,7 +35,7 @@ export const profile = {
       school: "Heritage Institute of Technology",
       degree: "B.Tech, Mechanical Engineering",
       period: "2018 – 2022",
-      note: "CGPA 8.39 / 10",
+      note: "",
     },
   ],
 

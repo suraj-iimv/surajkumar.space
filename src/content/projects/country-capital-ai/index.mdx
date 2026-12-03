@@ -1,10 +1,10 @@
 ---
 title: "Country Capital AI"
-description: "A lightweight AI interaction system demonstrating modular API architecture, FastAPI design, and reversible AI integration."
-tags: ["FastAPI", "OpenAI", "Python", "API Architecture", "System Design"]
+description: "A small architecture demo: a web page that talks to a Python API, which asks an AI model about countries. Built to learn how the pieces connect."
+tags: ["FastAPI", "OpenRouter", "Python", "API Architecture", "System Design"]
 status: "live"
 type: "external"
-featured: true
+featured: false
 liveUrl: "/country-capital"
 image: "/images/projects/country-capital-ai.png"
 year: "2026"
@@ -30,7 +30,7 @@ The system is built as a headless, API-first service, prioritizing a robust back
 </ArchitectureCallout>
 
 ### Reversible Abstractions
-By isolating the AI processing layer, we've created a **reversible architecture**. The OpenAI integration is abstracted away from the core routing logic. This means we can swap model providers—moving from OpenAI to Anthropic or a local Llama instance—without changing a single line of the consumer-facing API code.
+By isolating the AI processing layer, we've created a **reversible architecture**. The AI model integration is abstracted away from the core routing logic. This means we can swap model providers—moving between model providers—without changing a single line of the consumer-facing API code.
 </CaseStudyArchitecture>
 
 
