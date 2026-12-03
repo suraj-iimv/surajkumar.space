@@ -1,20 +1,23 @@
 # Hosting checklist
 
-Where each part of the site lives. Fill in the blanks as you find them.
+Where each part of the site lives. Found by reading GitHub and the live site's code.
 
-| Part | Where it runs | Status |
-|---|---|---|
-| Website (this repo) | Vercel project `surajkumar-space`, domain `surajkumar.space` | Known, working |
-| Country Capital backend | ??? (address stored in Vercel env var `NEXT_PUBLIC_API_BASE_URL`) | To find out |
-| Movie app backend | ??? (address stored in Vercel env var `NEXT_PUBLIC_MOVIE_API_URL`) | To find out |
-| Hate Speech Detector | `hate-speech-detector.vercel.app` (not in this Vercel account) | To verify it opens |
-| Mood Movie Agent | `mood-movie-agent.vercel.app` (not in this Vercel account) | To verify it opens |
-| Contact form email | Resend (env var `RESEND_API_KEY`), sends to surajkr.iimv@gmail.com | Verify a test message arrives |
+| Part | Code (GitHub, all under suraj-iimv) | Runs on | Status |
+|---|---|---|---|
+| Website | `surajkumar.space` | Vercel project `surajkumar-space`, domain `surajkumar.space` | Live, healthy |
+| Country Capital backend | `country-capital-api` (FastAPI) | Render: `country-capital-api.onrender.com` | Address confirmed from live site code; **not tested** |
+| Movie app backend | `movie-app-api` (FastAPI) | Render: `movie-app-api-erdu.onrender.com` | Address confirmed from live site code; **not tested** |
+| Hate Speech Detector | `hate-speech-agent` (Streamlit + transformers/torch), probably | Site links to `hate-speech-detector.vercel.app`, which is NOT in your Vercel account | **Unknown / unverified** |
+| Mood Movie Agent | No repository found | Site links to `mood-movie-agent.vercel.app`, NOT in your Vercel account | **Unknown / unverified** |
+| Old prototype | `country-capital` (Streamlit) | Not used by the website | Can be ignored |
+| Contact form email | (inside the website) | Resend (env var `RESEND_API_KEY`) to surajkr.iimv@gmail.com | Send a test message |
 
-## How to find the unknown ones
-1. Vercel dashboard -> project -> Settings -> Environment Variables -> reveal the two `NEXT_PUBLIC_*` addresses.
-2. Search your email for "Render", "Railway", "Hugging Face", "Fly.io".
-3. Check github.com/suraj-iimv for the project repositories.
-4. Open each live link and test it.
+Also in your GitHub: `gform_extension` and a private `IIMV` repo. They are not used by this website.
 
-Anything that no longer works should be hidden from the site (not deleted).
+## Things to do
+1. Log in to Render (render.com) and check that both services exist, are running, and have `OPENROUTER_API_KEY` set. Free Render services go to sleep and can take about a minute to wake up, so the first search may be slow or fail.
+2. Open the two `.vercel.app` project links in a browser. If they do not open, hide those two projects from the site.
+3. Try the Country Capital and Movie pages on the live site.
+4. Both backends call OpenRouter (openrouter.ai). Check that account still has credit.
+
+The two `NEXT_PUBLIC_*` values in Vercel are stored as "sensitive", so they cannot be read back from the Vercel dashboard. The addresses above came from the website's published code.
