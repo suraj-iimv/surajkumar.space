@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Usage Pace</title>
+<style id="app-style">
+/* Palette: iOS system colors. Layout: one column of grouped rounded cards, large title on top. */
+:root{
+  --bg:#f2f2f7; --card:#ffffff; --ink:#1c1c1e; --ink2:#6c6c70; --line:#e5e5ea; --fill:#f2f2f7;
+  --blue:#007aff; --green:#34c759; --orange:#ff9500; --red:#ff3b30;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --card:#1c1c1e; --ink:#ffffff; --ink2:#98989f; --line:#38383a; --fill:#2c2c2e;
+    --blue:#0a84ff; --green:#30d158; --orange:#ff9f0a; --red:#ff453a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --card:#1c1c1e; --ink:#ffffff; --ink2:#98989f; --line:#38383a; --fill:#2c2c2e;
+  --blue:#0a84ff; --green:#30d158; --orange:#ff9f0a; --red:#ff453a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:8px 4px 0;text-wrap:balance}
+.sub{margin:0 4px;color:var(--ink2);font-size:15px}
+.card{background:var(--card);border-radius:20px;padding:18px}
+.card h2{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink2)}
+.muted{color:var(--ink2);font-size:14px;line-height:1.4}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero{display:flex;align-items:center;gap:18px}
+.ring{width:150px;height:150px;flex:none}
+.ring .track{stroke:var(--fill)}
+.ring .big{font-size:34px;font-weight:700;fill:var(--ink);letter-spacing:-.02em}
+.ring .small{font-size:12px;fill:var(--ink2)}
+.stack{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;width:fit-content}
+.pill.blue{background:var(--blue)}.pill.green{background:var(--green)}.pill.orange{background:var(--orange)}.pill.red{background:var(--red)}
+.pill.gray{background:var(--fill);color:var(--ink2)}
+.headline{font-size:20px;font-weight:650;letter-spacing:-.01em;line-height:1.2}
+.num{font-variant-numeric:tabular-nums}
+svg text{font-family:var(--font)}
+.grid{stroke:var(--line);stroke-width:1}
+.ax{font-size:10px;fill:var(--ink2)}
+.target{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:4 4}
+.line{stroke:var(--blue);stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.area{fill:var(--blue);opacity:.14}
+.dot{fill:var(--blue);stroke:var(--card);stroke-width:2}
+.nowline{stroke:var(--orange);stroke-width:1.5}
+.big2{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:12px;color:var(--ink2);padding-left:2px}
+.field.full{grid-column:1/-1}
+input[type=number],input[type=time],input[type=datetime-local]{
+  width:100%;height:44px;border:0;border-radius:12px;background:var(--fill);color:var(--ink);
+  font:inherit;font-size:17px;padding:0 12px;min-width:0;max-width:100%;display:block;-webkit-appearance:none;appearance:none;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{font:inherit;border:0;cursor:pointer;color:inherit}
+.primary{width:100%;height:50px;border-radius:14px;background:var(--blue);color:#fff;font-size:17px;font-weight:600;margin-top:14px}
+.primary:disabled{opacity:.5}
+.list{display:flex;flex-direction:column}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.item:first-child{border-top:0}
+.x{background:var(--fill);width:30px;height:30px;border-radius:50%;color:var(--ink2);font-size:16px}
+.bar{height:8px;border-radius:4px;background:var(--fill);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.msg{min-height:20px;font-size:14px;margin-top:10px;color:var(--ink2)}
+.msg.err{color:var(--red)}
+.link{background:none;color:var(--blue);font-size:15px;font-weight:600;padding:0}
+
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;
+  background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tabbar nav{display:flex;width:100%;max-width:520px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:var(--ink2);font-size:10.5px;font-weight:500;padding:4px 0}
+.tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{color:var(--blue)}
+.pick{position:relative;height:44px;border-radius:12px;background:var(--fill);display:flex;align-items:center;padding:0 12px;font-size:17px;font-variant-numeric:tabular-nums}
+.pick:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.pick .pv{pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick .pv.empty{color:var(--ink2)}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;padding:0;border-radius:12px}
+.barfill{fill:var(--blue)}.val{font-size:10px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+/* spacing pass: one rhythm inside cards (title 10px, blocks 6-12px, no trailing space) */
+.card h2{margin:0 0 10px}
+.row h2{margin:0}
+.card>.row:first-child{margin-bottom:10px}
+.card>:last-child{margin-bottom:0}
+.muted{margin:0}
+.headline+.muted,.headline+.list{margin-top:6px}
+.card>svg{display:block;width:100%;height:auto}
+.card>svg+.muted{margin-top:12px}
+.card>.pill+.headline{margin-top:10px}
+.card>.headline+.muted+.list{margin-top:12px}
+.item{padding:12px 0}
+.item .muted{margin-top:2px}
+.inputs{margin-top:0;gap:14px 10px}
+.field{gap:6px}
+.msg{min-height:0;margin-top:12px}
+.msg:empty{display:none}
+.primary{margin-top:16px}
+@media (max-width:380px){.hero{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="tabbar"><nav id="tabs" aria-label="Sections"></nav></div>
+<script id="app-script">
+const IST=330*60000, H=3600000, D=24*H, WEEK=7*D;
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const p2=n=>String(n).padStart(2,'0');
+
+/* Storage: entries live in this browser only (localStorage). */
+const KEY='usage-pace-v1';
+function loadState(){
+  const blank={entries:[],free:{exp:'',used:false},nextId:1};
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(!s||!Array.isArray(s.entries))return blank;
+    s.entries.forEach(e=>{e.t=typeof e.t==='number'?e.t:Date.parse(e.t)});
+    s.entries=s.entries.filter(e=>Number.isFinite(e.t));
+    s.free=s.free||blank.free;
+    s.nextId=s.nextId||s.entries.reduce((m,e)=>Math.max(m,e.id||0),0)+1;
+    return s;
+  }catch(e){return blank}
+}
+let state=loadState();
+let draft={t:null,s:'',w:'',rs:''}, ui={msg:'',err:false,busy:false,tab:'pace',plan:'1'};
+const TABS=['pace','insights','add','history'];
+const fromHash=()=>{const k=location.hash.slice(1);return TABS.includes(k)?k:'pace'};
+ui.tab=fromHash();
+function go(k){ui.tab=k;try{history.replaceState(null,'','#'+k)}catch(e){try{location.hash=k}catch(_){}}window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{ui.tab=fromHash();render()});
+
+const wall=ms=>new Date(ms+IST);
+const fmtDay=ms=>{const d=wall(ms);return DAYS[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()]};
+const fmtTime=ms=>{const d=wall(ms);let h=d.getUTCHours();const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+p2(d.getUTCMinutes())+' '+ap};
+const toInput=ms=>{const d=wall(ms);return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate())+'T'+p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())};
+const fromInput=v=>Date.parse(v+':00+05:30');
+const r1=n=>Math.round(n*10)/10;
+const pvT=ms=>fmtDay(ms)+', '+fmtTime(ms);
+const pvR=rs=>{if(!/^\d{2}:\d{2}$/.test(rs||''))return 'Not set';let h=+rs.slice(0,2);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+rs.slice(3)+' '+ap};
+
+function weekStart(ms){
+  const d=wall(ms), dow=d.getUTCDay();
+  let start=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),4,30)-((dow-6+7)%7)*D;
+  if(start>ms+IST)start-=WEEK;
+  return start-IST;
+}
+
+function sessionGroups(){
+  const es=[...state.entries].sort((a,b)=>a.t-b.t);
+  const groups=[];let g=null;
+  for(const e of es){
+    if(g){
+      const a=g[g.length-1];
+      const same=e.t-a.t<5*H&&e.s>=a.s&&weekStart(e.t)===weekStart(a.t)&&(!a.rs||!e.rs||a.rs===e.rs);
+      if(same){g.push(e);continue}
+    }
+    g=[e];groups.push(g);
+  }
+  return groups;
+}
+function measured(){
+  return sessionGroups().filter(q=>q.length>=2).map(q=>{const a=q[0],b=q[q.length-1];return{a,b,ds:b.s-a.s,dw:b.w-a.w}}).filter(x=>x.ds>=1&&x.dw>=0);
+}
+function checks(){
+  const gs=measured(),out=[];
+  gs.forEach((x,i)=>{
+    const o=gs.filter((_,j)=>j!==i),n=o.length;
+    const sds=o.reduce((s,y)=>s+y.ds,0),sdw=o.reduce((s,y)=>s+y.dw,0);
+    if(!n||sds<10){out.push({x,pred:null});return}
+    const r=sdw/sds,lo=x.ds*Math.max(0,(sdw-n)/sds),hi=x.ds*(sdw+n)/sds;
+    out.push({x,pred:x.ds*r,lo,hi,ok:x.dw>=lo-1&&x.dw<=hi+1});
+  });
+  return out;
+}
+function checkHTML(){
+  const cs=checks(),t=cs.filter(c=>c.pred!==null),bad=t.filter(c=>!c.ok).length;
+  if(!t.length)return `<p class="muted">Each measured session is predicted from your other sessions, then compared with what actually happened. This needs at least two measured sessions, and you have ${measured().length}.</p>`;
+  let pill,head;
+  if(t.length<3){pill=['Too few to judge','gray'];head=`${t.length-bad} of ${t.length} matched so far`}
+  else if(bad===0){pill=['Predictions match','green'];head=`${t.length} of ${t.length} sessions matched`}
+  else if(bad/t.length>=.5){pill=['Formula may need an update','red'];head=`${t.length-bad} of ${t.length} sessions matched`}
+  else{pill=['Mostly matching','orange'];head=`${t.length-bad} of ${t.length} sessions matched`}
+  const rows=t.map(c=>`<div class="item" style="display:block"><div class="row"><span class="num">${fmtDay(c.x.b.t)}, session ${c.x.a.s}→${c.x.b.s}%</span><span class="pill ${c.ok?'green':'orange'}">${c.ok?'Match':'Off'}</span></div><div class="muted num">Predicted +${r1(c.pred)}% (range ${r1(c.lo)} to ${r1(c.hi)})</div><div class="muted num">Actual +${c.x.dw}%</div></div>`).join('');
+  return `<span class="pill ${pill[1]}">${pill[0]}</span><div class="headline num" style="margin-top:8px">${head}</div><p class="muted">Each session is predicted from your other sessions, then compared with what actually happened.</p><div class="list">${rows}</div>`;
+}
+function ratio(){
+  const groups=sessionGroups();
+  let sds=0,sdw=0,n=0;
+  for(const q of groups){
+    if(q.length<2)continue;
+    const a=q[0],b=q[q.length-1],ds=b.s-a.s,dw=b.w-a.w;
+    if(ds>=1&&dw>=0){sds+=ds;sdw+=dw;n++}
+  }
+  if(!n)return{n:0,sds:0,ok:false,label:'No data yet'};
+  const r=sdw/sds, lo=Math.max(0,(sdw-n)/sds), hi=(sdw+n)/sds;
+  const label=sds<30?'Too early':sds<120?'Rough':sds<300?'Fair':'Good';
+  return{n,sds,sdw,r,lo,hi,label,ok:sds>=30&&r>0};
+}
+
+function compute(){
+  const now=Date.now(), ws=weekStart(now), we=ws+WEEK, f=(now-ws)/WEEK;
+  const cur=state.entries.filter(e=>e.t>=ws&&e.t<we).sort((a,b)=>a.t-b.t);
+  const last=cur[cur.length-1]||null, w=last?last.w:0, target=f*100;
+  const d=wall(now), eod=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1,0,0)-IST;
+  const tonight=Math.min(100,(Math.min(eod,we)-ws)/WEEK*100);
+  const R=ratio(), remW=Math.max(0,100-w), daysLeft=(we-now)/D;
+  const C={now,ws,we,f,cur,last,w,target,diff:w-target,tonight,R,remW,daysLeft};
+  C.win=(we-now)/H/5;
+  if(R.ok){
+    const per=R.r*100, need=remW/per, avail=(we-now)/H/5;
+    C.per=per;C.need=need;C.avail=avail;
+    C.reach=Math.min(100,w+avail*per);
+  }
+  return C;
+}
+
+function ring(C){
+  const R=60,Cc=2*Math.PI*R,cx=75,cy=75,col=C.diff<-15?'var(--orange)':C.diff<-5?'var(--orange)':'var(--green)';
+  const a=(C.target/100)*2*Math.PI-Math.PI/2, x1=cx+(R-11)*Math.cos(a), y1=cy+(R-11)*Math.sin(a), x2=cx+(R+11)*Math.cos(a), y2=cy+(R+11)*Math.sin(a);
+  return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="${Math.round(C.w)} percent of the week used, even pace is ${Math.round(C.target)} percent">
+  <circle class="track" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke-width="14"/>
+  <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Cc*Math.min(100,C.w)/100} ${Cc}" transform="rotate(-90 ${cx} ${cy})"/>
+  <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <text class="big" x="${cx}" y="${cy+8}" text-anchor="middle">${Math.round(C.w)}%</text>
+  <text class="small" x="${cx}" y="${cy+26}" text-anchor="middle">used</text></svg>`;
+}
+
+function chart(C){
+  const W=340,Hh=176,L=30,Rr=8,T=8,B=22,pw=W-L-Rr,ph=Hh-T-B,X=f=>L+f*pw,Y=v=>T+ph-(v/100)*ph;
+  let s=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Weekly usage compared with an even pace">`;
+  for(const v of [0,25,50,75,100])s+=`<line class="grid" x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L-6}" y="${Y(v)+3}" text-anchor="end">${v}</text>`;
+  ['Sat','Sun','Mon','Tue','Wed','Thu','Fri'].forEach((n,i)=>{s+=`<text class="ax" x="${X((i+.5)/7)}" y="${Hh-6}" text-anchor="middle">${n}</text>`});
+  s+=`<line class="target" x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(100)}"/>`;
+  const pts=[[0,0],...C.cur.map(e=>[(e.t-C.ws)/WEEK,e.w]),[C.f,C.w]];
+  const path=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+  s+=`<path class="area" d="${path} L${X(C.f).toFixed(1)} ${Y(0)} L${X(0)} ${Y(0)} Z"/><path class="line" d="${path}"/>`;
+  s+=`<line class="nowline" x1="${X(C.f)}" x2="${X(C.f)}" y1="${T}" y2="${T+ph}"/>`;
+  C.cur.forEach(e=>{s+=`<circle class="dot" cx="${X((e.t-C.ws)/WEEK).toFixed(1)}" cy="${Y(e.w).toFixed(1)}" r="4"/>`});
+  return s+'</svg>';
+}
+
+function weeksHistory(C){
+  const m={};
+  state.entries.forEach(e=>{const k=weekStart(e.t);m[k]=Math.max(m[k]||0,e.w)});
+  return Object.keys(m).map(Number).sort((a,b)=>b-a).slice(0,6).map(k=>({k,w:m[k],cur:k===C.ws}));
+}
+
+function planHTML(C){
+  const R=C.R,N=Number(ui.plan);
+  if(!R.n)return '<p class="muted">Add two entries from one session to unlock this.</p>';
+  if(ui.plan===''||!(N>=0))return '<p class="muted">Enter a number of sessions.</p>';
+  const g=x=>Math.round(Math.min(100,C.w+N*x*100));
+  const win=Math.floor(C.win*10)/10;
+  let out=R.sds<30
+    ?`<div class="headline num">Ends between ${g(R.lo)}% and ${g(R.hi)}%</div><p class="muted">The range is wide until there is more data.</p>`
+    :`<div class="headline num">Ends at about ${g(R.r)}%</div><p class="muted num">Likely between ${g(R.lo)}% and ${g(R.hi)}%.</p>`;
+  if(N>C.win)out+=`<p class="muted num">Only about ${win} five-hour windows are left this week, so this may not fit.</p>`;
+  return out;
+}
+function wAt(t,C){let v=0;for(const e of C.cur){if(e.t<=t)v=e.w}return v}
+function dailyChart(C){
+  const bars=[];
+  for(let i=0;i<7;i++){
+    const a=C.ws+i*D;
+    if(a>C.now){bars.push(null);continue}
+    const b=Math.min(a+D,C.now);
+    bars.push(Math.max(0,wAt(b,C)-wAt(a,C)));
+  }
+  const W=340,Hh=160,L=30,Rr=8,T=14,B=22,pw=W-L-Rr,ph=Hh-T-B;
+  const mx=Math.max(20,Math.ceil((Math.max(...bars.map(v=>v||0))+2)/10)*10),Y=v=>T+ph-(v/mx)*ph,slot=pw/7,bw=slot*.56;
+  let s=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Weekly percent used on each day">`;
+  [0,mx/2,mx].forEach(v=>{s+=`<line class="grid" x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L-6}" y="${Y(v)+3}" text-anchor="end">${Math.round(v)}</text>`});
+  ['Sat','Sun','Mon','Tue','Wed','Thu','Fri'].forEach((n,i)=>{
+    const cx=L+slot*(i+.5);
+    s+=`<text class="ax" x="${cx}" y="${Hh-6}" text-anchor="middle">${n}</text>`;
+    if(bars[i]!==null){
+      const v=bars[i],y=Y(v);
+      s+=`<rect class="barfill" x="${cx-bw/2}" y="${y}" width="${bw}" height="${Math.max(2,Y(0)-y)}" rx="4"/><text class="val" x="${cx}" y="${y-4}" text-anchor="middle">${v}</text>`;
+    }
+  });
+  s+=`<line class="target" x1="${L}" x2="${W-Rr}" y1="${Y(100/7)}" y2="${Y(100/7)}"/>`;
+  return s+'</svg>';
+}
+
+function freeCard(C){
+  const free=state.free;
+  if(!free||!free.exp)return '';
+  const fexp=Date.parse(free.exp), fdays=Math.ceil((fexp-C.now)/D);
+  return `<section class="card"><h2>Free reset</h2>${free.used?'<p class="muted">Marked as used.</p>':`<div class="headline num">Expires ${fmtDay(fexp)}, ${fmtTime(fexp)}</div><p class="muted num">${fdays>0?fdays+' day'+(fdays===1?'':'s')+' left. Best used in a week you run out early.':'Expired.'}</p>`}
+    ${free.used||fdays<=0?'':'<button class="link" data-act="used">Mark as used</button>'}</section>`;
+}
+
+function render(){
+  const C=compute(), R=C.R, st=C.diff>5?['Ahead','green']:C.diff>=-5?['On pace','blue']:['Behind','orange'];
+  const lead=Math.abs(Math.round(C.diff));
+  let cost;
+  if(!R.n)cost=`<div class="headline">No measurement yet</div><p class="muted">Add two entries from the same session, a few hours apart, and this fills in.</p>`;
+  else if(R.sds<30)cost=`<div class="headline num">Between ${r1(R.lo*100)}% and ${r1(R.hi*100)}% of your week</div><p class="muted">per full session. The range is wide because only ${R.sds} session points were measured. Add a session that runs from near 0% to near 90% to narrow it.</p>`;
+  else cost=`<div class="headline num">About ${r1(R.r*100)}% of your week</div><p class="muted num">per full session, likely between ${r1(R.lo*100)}% and ${r1(R.hi*100)}%. Based on ${R.n} session${R.n>1?'s':''} (${R.sds} session points).</p>`;
+  const cpill=R.label==='Good'?'green':R.label==='Fair'?'blue':R.label==='Rough'?'orange':'gray';
+  let catchup;
+  if(!R.ok)catchup=`<p class="muted">This compares the sessions you still need with the time left. It turns on once there are about 30 session points of data.</p>`;
+  else{
+    const need=Math.ceil(C.need*10)/10, win=Math.floor(C.avail*10)/10, enough=C.need<=C.avail;
+    catchup=enough
+      ?`<div class="headline num">Reachable: about ${need} full session${need===1?'':'s'} needed</div><p class="muted num">About ${win} five-hour windows are left before ${fmtDay(C.we)}, ${fmtTime(C.we)}.</p>`
+      :`<div class="headline num">You can reach about ${Math.round(C.reach)}%</div><p class="muted num">Reaching 100% needs about ${need} full sessions, and only about ${win} five-hour windows are left. The rest of the week would go unused.</p>`;
+  }
+  const log=[...state.entries].sort((a,b)=>b.t-a.t).slice(0,8).map(e=>`<div class="item"><div><div class="num">${fmtDay(e.t)}, ${fmtTime(e.t)}</div><div class="muted num">Session ${e.s}% · Week ${e.w}%</div></div><button class="x" data-act="del" data-id="${e.id}" aria-label="Delete entry">×</button></div>`).join('')||'<p class="muted">No entries yet.</p>';
+  const hist=weeksHistory(C).map(h=>`<div class="item" style="display:block"><div class="row"><span>${h.cur?'This week':'Week of '+fmtDay(h.k)}</span><b class="num">${h.w}%</b></div><div class="bar"><i style="width:${h.w}%"></i></div></div>`).join('')||'<p class="muted">No weeks yet.</p>';
+  const sec={};
+  sec.pace=`
+  <h1>Pace</h1>
+  <p class="sub">Week of ${fmtDay(C.ws)} · resets ${fmtDay(C.we)}, ${fmtTime(C.we)}</p>
+  <section class="card"><div class="hero">${ring(C)}<div class="stack">
+    <span class="pill ${st[1]}">${st[0]}${st[0]==='On pace'?'':' by '+lead+'%'}</span>
+    <div class="headline num">Even pace says ${Math.round(C.target)}% by now</div>
+    <div class="muted num">Aim for ${Math.round(C.tonight)}% by tonight.</div></div></div></section>
+  <section class="card"><h2>This week</h2>${chart(C)}<p class="muted">Blue is what you used. The dashed line is an even split across the week.</p></section>
+  <section class="card"><h2>Daily use</h2>${dailyChart(C)}<p class="muted">Counted on the day you logged it. The dashed line is an even split of about 14% a day.</p></section>`;
+  sec.insights=`
+  <h1>Insights</h1>
+  <section class="card"><div class="row"><h2>Cost of a session</h2><span class="pill ${cpill}">${R.label}</span></div>${cost}</section>
+  <section class="card"><h2>Prediction check</h2>${checkHTML()}</section>
+  <section class="card"><h2>Plan ahead</h2><div class="field" style="margin-top:8px"><label for="plan">Full sessions you plan to use</label><input type="number" id="plan" min="0" max="20" step="0.5" inputmode="decimal" value="${ui.plan}"></div><div id="plan-out" style="margin-top:12px">${planHTML(C)}</div></section>
+  <section class="card"><h2>Catch-up check</h2>${catchup}</section>`;
+  sec.add=`
+  <h1>Add entry</h1>
+  <section class="card">
+    <div class="inputs">
+      <div class="field full"><label for="f-t">Date and time</label><div class="pick"><span class="pv" id="pv-t">${pvT(draft.t||C.now)}</span><input type="datetime-local" id="f-t" value="${toInput(draft.t||C.now)}"></div></div>
+      <div class="field"><label for="f-s">Session used %</label><input type="number" id="f-s" inputmode="numeric" min="0" max="100" value="${draft.s}"></div>
+      <div class="field"><label for="f-w">Weekly used %</label><input type="number" id="f-w" inputmode="numeric" min="0" max="100" value="${draft.w}"></div>
+      <div class="field full"><label for="f-r">Session resets at (optional)</label><div class="pick"><span class="pv ${draft.rs?'':'empty'}" id="pv-r">${pvR(draft.rs)}</span><input type="time" id="f-r" value="${draft.rs}"></div></div>
+    </div>
+    <button class="primary" id="save" ${ui.busy?'disabled':''}>Save entry</button>
+    <div class="msg ${ui.err?'err':''}" id="msg" role="status"></div></section>`;
+  sec.history=`
+  <h1>History</h1>
+  ${freeCard(C)}
+  <section class="card"><h2>Weeks</h2><div class="list">${hist}</div></section>
+  <section class="card"><h2>Recent entries</h2><div class="list">${log}</div></section>
+  <p class="muted" style="margin:0 4px">Entries are stored in this browser only. Clearing site data removes them.</p>`;
+  document.getElementById('app').innerHTML=sec[ui.tab]||sec.pace;
+  const ic={
+    pace:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4"/>',
+    insights:'<path d="M5 20V12M12 20V5M19 20v-5"/>',
+    add:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+  const nm={pace:'Pace',insights:'Insights',add:'Add',history:'History'};
+  document.getElementById('tabs').innerHTML=Object.keys(ic).map(k=>`<button class="tab" data-tab="${k}" ${k===ui.tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>${nm[k]}</button>`).join('');
+  const mel=document.getElementById('msg');if(mel)mel.textContent=ui.msg;
+}
+
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));ui.msg='';ui.err=false}
+  catch(e){ui.err=true;ui.msg='Could not save in this browser: '+((e&&e.message)||'storage unavailable')}
+  render();
+}
+
+function readDraft(){
+  const g=id=>document.getElementById(id);
+  draft.t=g('f-t').value?fromInput(g('f-t').value):null;draft.s=g('f-s').value;draft.w=g('f-w').value;draft.rs=g('f-r').value;
+  const pt=g('pv-t'),pr=g('pv-r');
+  if(pt){pt.textContent=draft.t?pvT(draft.t):'Pick date and time'}
+  if(pr){pr.textContent=pvR(draft.rs);pr.classList.toggle('empty',!draft.rs)}
+}
+
+document.getElementById('app').addEventListener('input',e=>{
+  if(e.target.closest('.inputs'))readDraft();
+  if(e.target.id==='plan'){ui.plan=e.target.value;document.getElementById('plan-out').innerHTML=planHTML(compute())}
+});
+document.getElementById('app').addEventListener('change',e=>{
+  if(e.target.closest&&e.target.closest('.inputs'))readDraft();
+});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b){go(b.dataset.tab);render()}});
+document.getElementById('app').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='save'){
+    readDraft();
+    const s=Number(draft.s),w=Number(draft.w);
+    if(draft.s===''||draft.w===''||!(s>=0&&s<=100)||!(w>=0&&w<=100)){ui.err=true;ui.msg='Enter both percentages between 0 and 100.';render();return}
+    const t=draft.t||Date.now(), ws=weekStart(t);
+    const before=state.entries.filter(x=>weekStart(x.t)===ws&&x.t<=t).sort((a,b)=>b.t-a.t)[0];
+    if(before&&w<before.w){ui.err=true;ui.msg='Weekly % is lower than your earlier entry ('+before.w+'%). Check the number.';render();return}
+    state.entries.push({id:state.nextId++,t,s:Math.round(s),w:Math.round(w),rs:draft.rs||''});
+    draft={t:null,s:'',w:'',rs:''};
+    go('pace');
+    persist();
+  }
+  else if(b.dataset.act==='del'){state.entries=state.entries.filter(x=>x.id!==Number(b.dataset.id));persist()}
+  else if(b.dataset.act==='used'){state.free.used=true;persist()}
+});
+
+render();
+</script>
+</body></html>
