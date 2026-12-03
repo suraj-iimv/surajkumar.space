@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ease } from "@/lib/animations";
 
@@ -40,9 +41,10 @@ export default function AnimatedText({
         aria-label={text}
       >
         {words.map((word, i) => (
+          <Fragment key={i}>
+          {i > 0 && " "}
           <motion.span
-            key={i}
-            className="inline-block mr-[0.25em]"
+            className="inline-block"
             variants={{
               hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
               visible: {
@@ -56,6 +58,7 @@ export default function AnimatedText({
           >
             {word}
           </motion.span>
+          </Fragment>
         ))}
       </motion.span>
     </Tag>

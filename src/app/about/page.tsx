@@ -69,9 +69,6 @@ export default function AboutPage() {
                         <p className="text-content-secondary mt-1">{item.note}</p>
                       )}
                     </div>
-                    <p className="text-sm text-content-tertiary shrink-0">
-                      {item.period}
-                    </p>
                   </div>
                 ))}
               </div>
@@ -89,14 +86,9 @@ export default function AboutPage() {
                       key={`${item.organisation}-${item.period}`}
                       className="border-b border-border pb-8"
                     >
-                      <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
-                        <h3 className="text-lg font-medium text-content-primary">
-                          {item.role}, {item.organisation}
-                        </h3>
-                        <p className="text-sm text-content-tertiary shrink-0">
-                          {item.period}
-                        </p>
-                      </div>
+                      <h3 className="text-lg font-medium text-content-primary">
+                        {item.role}, {item.organisation}
+                      </h3>
                       <p className="text-content-secondary mt-2 leading-relaxed">
                         {item.summary}
                       </p>

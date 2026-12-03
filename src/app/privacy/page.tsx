@@ -65,7 +65,7 @@ export default function Page() {
               </section>
               <section className="mb-12">
                 <h3>Advertising</h3>
-                <p>No ads are shown on this site at the moment. The site contains a Google AdSense verification tag only. If I turn ads on later, I will update this page first to explain what changes.</p>
+                <p>There are no ads on this site and no advertising code. If I add ads later, I will update this page first to explain what changes.</p>
               </section>
               <section className="mb-12">
                 <h3>Other services</h3>

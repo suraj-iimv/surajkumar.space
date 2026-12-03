@@ -54,15 +54,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  /* 
-    GOOGLE ADSENSE VERIFICATION
-    Rationale: This is for site ownership verification ONLY.
-    Real ads are NOT globally enabled or injected into premium surfaces.
-    Monetization experiments remain strictly isolated in /lab/monetization-systems.
-  */
-  other: {
-    "google-adsense-account": "ca-pub-6482506567582878",
-  },
 };
 
 export default function RootLayout({
