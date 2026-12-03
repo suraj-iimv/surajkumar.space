@@ -13,7 +13,7 @@ const siteConfig = {
   name: "Suraj Kumar",
   url: "https://surajkumar.space",
   description:
-    "Suraj Kumar — Thoughtful systems exploration, modular workflows, and the design of calm digital environments.",
+    "Suraj Kumar — MBA student at IIM Visakhapatnam exploring consulting, strategy and AI.",
 };
 
 export function generatePageMetadata(page: PageMeta): Metadata {

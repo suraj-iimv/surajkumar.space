@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { profile } from "@/config/site";
 
 // Simple in-memory rate limiting
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
@@ -59,7 +60,7 @@ export async function POST(request: Request) {
         },
         body: JSON.stringify({
           from: "Portfolio Contact <onboarding@resend.dev>",
-          to: "surajkr.iimv@gmail.com",
+          to: profile.email,
           subject: `[Portfolio] ${subject}`,
           text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`,
         }),

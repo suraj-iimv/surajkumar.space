@@ -25,26 +25,30 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://surajkumar.space"),
+  alternates: { canonical: "/" },
   title: {
-    default: "Suraj Kumar — Thoughtful Systems & Research",
+    default: "Suraj Kumar — MBA Student, IIM Visakhapatnam",
     template: "%s — Suraj Kumar",
   },
   description:
-    "Thoughtful systems architecture, modular workflows, and foundational technical discovery.",
+    "Portfolio of Suraj Kumar, MBA student at IIM Visakhapatnam, exploring consulting, strategy and AI.",
   openGraph: {
-    title: "Suraj Kumar — Thoughtful Systems & Research",
+    title: "Suraj Kumar — MBA Student, IIM Visakhapatnam",
     description:
-      "Thoughtful systems architecture, modular workflows, and foundational technical discovery.",
+      "Portfolio of Suraj Kumar, MBA student at IIM Visakhapatnam, exploring consulting, strategy and AI.",
     url: "https://surajkumar.space",
     siteName: "Suraj Kumar",
+    images: [{ url: "/og-default.png", width: 1200, height: 630 }],
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Suraj Kumar — Thoughtful Systems & Research",
+    images: ["/og-default.png"],
+    title: "Suraj Kumar — MBA Student, IIM Visakhapatnam",
     description:
-      "Thoughtful systems architecture, modular workflows, and foundational technical discovery.",
+      "Portfolio of Suraj Kumar, MBA student at IIM Visakhapatnam, exploring consulting, strategy and AI.",
   },
   robots: {
     index: true,

@@ -82,8 +82,8 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
       <div className="max-w-6xl mx-auto px-6">
         <ScrollReveal>
           <SectionHeading
-            title="Implementations"
-            subtitle="Selected projects exploring the logic of modular architecture and the reasoning behind intelligent systems."
+            title="Projects"
+            subtitle="Small AI tools I built to learn how they work."
             viewAllHref="/projects"
           />
         </ScrollReveal>
@@ -103,7 +103,7 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
         <ScrollReveal delay={0.4}>
           <div className="mt-16 pt-8 border-t border-border/30">
             <p className="text-sm text-content-tertiary italic">
-              The research lineage for these implementations is documented in the{" "}
+              Early experiments are in the{" "}
               <Link
                 href="/lab"
                 className="text-content-secondary hover:text-content-primary transition-colors underline underline-offset-4 decoration-border/50 hover:decoration-content-primary"

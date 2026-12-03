@@ -1,7 +1,7 @@
 import Hero from "@/components/home/Hero";
+import Intro from "@/components/home/Intro";
 import FeaturedProjects from "@/components/home/FeaturedProjects";
-import Philosophy from "@/components/home/Philosophy";
-import LabPreview from "@/components/home/LabPreview";
+import FocusAreas from "@/components/home/FocusAreas";
 import WritingPreview from "@/components/home/WritingPreview";
 import ContactCTA from "@/components/home/ContactCTA";
 import { getFeaturedProjects, getAllArticles } from "@/lib/mdx";
@@ -13,9 +13,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Intro />
       <FeaturedProjects projects={projects} />
-      <Philosophy />
-      <LabPreview />
+      <FocusAreas />
       <WritingPreview articles={articles} />
       <ContactCTA />
     </>

@@ -15,10 +15,13 @@ import { getArticleBySlug } from "@/lib/mdx";
 import { experiments } from "@/data/experiments";
 import Link from "next/link";
 
-export const metadata = generatePageMetadata({
+export const metadata = {
+  ...generatePageMetadata({
   title: "Monetization Systems Lab",
   description: "Researching the architectural isolation of third-party commercial layers to preserve ecosystem performance and calm UX.",
-});
+}),
+  robots: { index: false, follow: false }, // Hidden while ads are paused
+};
 
 export default function MonetizationLabPage() {
   const experimentId = "monetization-systems";
