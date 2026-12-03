@@ -6,6 +6,7 @@ import { generatePageMetadata } from "@/lib/metadata";
 import { getMDXComponents } from "@/components/projects/MDXComponents";
 import { formatDate } from "@/lib/utils";
 import Tag from "@/components/ui/Tag";
+import SectionNav from "@/components/ui/SectionNav";
 import PageTransition from "@/components/layout/PageTransition";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import BackLink from "@/components/ui/BackLink";
@@ -47,10 +48,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     <PageTransition>
       <ReadingProgress />
       <article className="pt-32 pb-24 md:pb-32">
-        <div className="max-w-3xl mx-auto px-6">
+        <div className="relative max-w-3xl mx-auto px-6">
+          <aside className="hidden min-[1400px]:block absolute left-full top-40 bottom-0 ml-4 w-52">
+            <SectionNav className="sticky top-32" />
+          </aside>
           {/* Back link */}
           <ScrollReveal>
-            <BackLink href="/writing" label="Back to Reflections" />
+            <BackLink href="/writing" label="Back to Writing" />
           </ScrollReveal>
 
           {/* Header */}
@@ -76,7 +80,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
           {/* Content */}
           <ScrollReveal>
-            <div className="prose max-w-none">
+            <div className="prose max-w-none" data-toc-root>
               <MDXRemote
                 source={article.content}
                 components={getMDXComponents()}

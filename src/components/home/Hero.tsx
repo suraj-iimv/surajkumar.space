@@ -61,7 +61,7 @@ export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative min-h-[100svh] flex items-center pt-16">
+    <section className="relative min-h-[80svh] md:min-h-[88svh] flex items-center pt-16">
       {/* Interactive dot grid */}
       {!shouldReduceMotion && <DotGrid />}
 
@@ -99,7 +99,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease, delay: 1 }}
-            className="mt-10 flex flex-wrap gap-4"
+            className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 [&>a]:w-full sm:[&>a]:w-auto"
           >
             <Button href="/projects" size="large">
               View Projects

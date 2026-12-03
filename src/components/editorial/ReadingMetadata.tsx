@@ -36,8 +36,8 @@ export default function ReadingMetadata({
         <>
           <span className="opacity-30">•</span>
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] uppercase tracking-wider opacity-60">
-              Last Editorial Refinement:
+            <span className="text-[10px] uppercase tracking-wider">
+              Updated
             </span>
             <time dateTime={updatedDate} className="font-medium text-content-secondary">
               {formatDate(updatedDate)}

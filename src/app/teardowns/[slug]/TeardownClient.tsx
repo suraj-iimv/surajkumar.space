@@ -6,7 +6,7 @@ import Button from "@/components/ui/Button";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import TeardownHeader from "@/components/teardowns/TeardownHeader";
 import TeardownSection from "@/components/teardowns/TeardownSection";
-import TeardownToc, { type TocItem } from "@/components/teardowns/TeardownToc";
+import SectionNav, { type SectionItem } from "@/components/ui/SectionNav";
 import VerdictCard from "@/components/teardowns/VerdictCard";
 import ComparisonTable from "@/components/teardowns/ComparisonTable";
 import TrendChart from "@/components/teardowns/TrendChart";
@@ -17,7 +17,7 @@ import Recommendations from "@/components/teardowns/Recommendations";
 import SourcesList from "@/components/teardowns/SourcesList";
 import EstimateTag from "@/components/teardowns/EstimateTag";
 
-const toc: TocItem[] = [
+const toc: SectionItem[] = [
   { id: "verdict", label: "The verdict" },
   { id: "snapshot", label: "Snapshot" },
   { id: "food", label: "Food delivery" },
@@ -44,7 +44,7 @@ export default function TeardownClient({ data }: { data: Teardown }) {
   return (
     <div className="pt-32 pb-24 md:pb-32">
       <div className="max-w-6xl mx-auto px-6 xl:grid xl:grid-cols-[170px_minmax(0,1fr)] xl:gap-12">
-        <TeardownToc items={toc} />
+        <SectionNav items={toc} className="hidden xl:block sticky top-32 self-start" />
 
         <div className="max-w-4xl min-w-0">
           <ScrollReveal>

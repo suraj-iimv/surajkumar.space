@@ -12,7 +12,7 @@ export default function WritingPreview({ articles }: WritingPreviewProps) {
   const preview = articles.slice(0, 3);
 
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-6">
         <ScrollReveal>
           <SectionHeading

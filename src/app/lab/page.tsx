@@ -4,7 +4,7 @@ import LabPageClient from "./LabPageClient";
 export const metadata = generatePageMetadata({
   title: "Lab",
   description:
-    "A space for experimentation, prototyping, and the validation of architectural hypotheses.",
+    "Early prototypes and small experiments.",
 });
 
 export default function LabPage() {

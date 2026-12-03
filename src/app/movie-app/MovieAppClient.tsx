@@ -74,7 +74,7 @@ export default function MovieAppClient() {
                 Cinematic Explorer
               </h1>
               <p className="text-base md:text-lg text-content-secondary leading-relaxed max-w-lg mx-auto">
-                A premium AI curation engine. Enter a film title to retrieve its architectural metadata and related structural recommendations.
+                Enter a film title and an AI model finds details and similar films. The first request can take up to a minute while the server wakes up.
               </p>
             </div>
           </ScrollReveal>

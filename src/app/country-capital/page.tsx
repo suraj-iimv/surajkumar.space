@@ -3,7 +3,7 @@ import CountryCapitalClient from "./CountryCapitalClient";
 
 export const metadata: Metadata = {
   title: "Country Capital AI | Suraj Kumar",
-  description: "A lightweight AI-assisted knowledge interaction system demonstrating modular API architecture and scalable AI integration workflows.",
+  description: "Type a country and an AI model returns its capital. A small demo of a web page talking to a Python API.",
 };
 
 export default function CountryCapitalPage() {

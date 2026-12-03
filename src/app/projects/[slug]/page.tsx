@@ -8,6 +8,7 @@ import { getMDXComponents } from "@/components/projects/MDXComponents";
 import Tag from "@/components/ui/Tag";
 import StatusBadge from "@/components/ui/StatusBadge";
 import Button from "@/components/ui/Button";
+import SectionNav from "@/components/ui/SectionNav";
 import PageTransition from "@/components/layout/PageTransition";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import BackLink from "@/components/ui/BackLink";
@@ -47,7 +48,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <PageTransition>
       <ReadingProgress />
       <article className="pt-32 pb-24 md:pb-32">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="relative max-w-4xl mx-auto px-6">
+          <aside className="hidden min-[1400px]:block absolute left-full top-[34rem] bottom-0 ml-4 w-48">
+            <SectionNav className="sticky top-32" />
+          </aside>
           {/* Back link */}
           <ScrollReveal>
             <BackLink href="/projects" label="Back to Projects" />
@@ -122,7 +126,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
           {/* MDX Content */}
           <ScrollReveal>
-            <div className="prose max-w-none">
+            <div className="prose max-w-none" data-toc-root>
               <MDXRemote
                 source={project.content}
                 components={getMDXComponents()}

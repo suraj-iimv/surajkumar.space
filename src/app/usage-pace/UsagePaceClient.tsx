@@ -11,6 +11,7 @@ export default function UsagePaceClient() {
   return (
     <PageTransition>
       <section className="pt-20 md:pt-24">
+        <h1 className="sr-only">Usage Pace</h1>
         <iframe
           src="/usage-pace/app.html"
           title="Usage Pace"

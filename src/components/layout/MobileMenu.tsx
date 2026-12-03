@@ -68,9 +68,9 @@ export default function MobileMenu({
                   <Link
                     href={link.href}
                     onClick={onClose}
-                    aria-current={pathname === link.href ? "page" : undefined}
+                    aria-current={(link.href === "/" ? pathname === "/" : pathname === link.href || pathname.startsWith(`${link.href}/`)) ? "page" : undefined}
                     className={`text-3xl font-semibold tracking-tight transition-colors duration-300 ${
-                      pathname === link.href
+                      (link.href === "/" ? pathname === "/" : pathname === link.href || pathname.startsWith(`${link.href}/`))
                         ? "text-content-primary"
                         : "text-content-tertiary hover:text-content-primary"
                     }`}

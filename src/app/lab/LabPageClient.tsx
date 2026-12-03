@@ -27,9 +27,8 @@ export default function LabPageClient() {
                 The Lab
               </h1>
               <p className="text-lg text-content-secondary leading-relaxed">
-                Prototypes, architectural concepts, and automated
-                explorations. A space for validating hypotheses through rapid
-                technical discovery.
+                Early prototypes and experiments. Small ideas I tried to see
+                how they work.
               </p>
             </div>
           </ScrollReveal>

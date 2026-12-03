@@ -5,7 +5,7 @@ import { profile } from "@/config/site";
 
 export default function Intro() {
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-6">
         <ScrollReveal>
           <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-start">
@@ -15,7 +15,7 @@ export default function Intro() {
                 About me
               </p>
               <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-content-primary mb-5">
-                {profile.headline}
+                Hi, I&apos;m Suraj.
               </h2>
               <p className="text-content-secondary text-base md:text-lg leading-relaxed">
                 I&apos;m studying an MBA at IIM Visakhapatnam (2025–27) and based in{" "}

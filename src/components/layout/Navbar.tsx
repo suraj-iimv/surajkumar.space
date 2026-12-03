@@ -11,9 +11,14 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
+  { href: "/teardowns", label: "Teardowns" },
   { href: "/writing", label: "Writing" },
   { href: "/contact", label: "Contact" },
 ];
+
+function isActive(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -73,8 +78,8 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                aria-current={pathname === link.href ? "page" : undefined}
-                className={`text-sm transition-colors duration-normal ease-out-expo ${pathname === link.href
+                aria-current={isActive(pathname, link.href) ? "page" : undefined}
+                className={`text-sm transition-colors duration-normal ease-out-expo ${isActive(pathname, link.href)
                   ? "text-content-primary font-medium"
                   : "text-content-tertiary hover:text-content-primary"
                   }`}

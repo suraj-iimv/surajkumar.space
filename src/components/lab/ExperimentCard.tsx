@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Tag from "@/components/ui/Tag";
 import StatusBadge from "@/components/ui/StatusBadge";
-import Button from "@/components/ui/Button";
 import type { Experiment } from "@/data/experiments";
 
 interface ExperimentCardProps {
@@ -34,9 +33,9 @@ export default function ExperimentCard({ experiment }: ExperimentCardProps) {
         </div>
 
         {experiment.url && (
-          <Button href={experiment.url} variant="ghost" size="small" className="w-full">
-            Launch Experiment
-          </Button>
+          <span className="inline-flex w-full items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-content-primary transition-colors duration-300 group-hover:border-border-hover group-hover:bg-surface-secondary">
+            Open experiment →
+          </span>
         )}
       </div>
     </article>

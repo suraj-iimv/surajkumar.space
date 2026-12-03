@@ -78,7 +78,7 @@ function ProjectCard({
 
 export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-6">
         <ScrollReveal>
           <SectionHeading
@@ -102,8 +102,8 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
         
         <ScrollReveal delay={0.4}>
           <div className="mt-16 pt-8 border-t border-border/30">
-            <p className="text-sm text-content-tertiary italic">
-              Early experiments are in the{" "}
+            <p className="text-sm text-content-tertiary">
+              Looking for early experiments? See the{" "}
               <Link
                 href="/lab"
                 className="text-content-secondary hover:text-content-primary transition-colors underline underline-offset-4 decoration-border/50 hover:decoration-content-primary"

@@ -59,7 +59,7 @@ export default function CountryCapitalClient() {
                 Country Capital AI
               </h1>
               <p className="text-base md:text-lg text-content-secondary leading-relaxed max-w-lg mx-auto">
-                A lightweight AI-assisted knowledge system. Enter a country to retrieve its capital via our modular backend architecture.
+                Type a country and an AI model returns its capital. The first request can take up to a minute while the server wakes up.
               </p>
             </div>
           </ScrollReveal>

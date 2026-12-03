@@ -3,7 +3,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 
 export default function ContactCTA() {
   return (
-    <section className="py-32 md:py-40">
+    <section className="py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-6">
         <ScrollReveal>
           <div className="text-center max-w-xl mx-auto">
