@@ -4,12 +4,8 @@ import { useState, FormEvent } from "react";
 import Button from "@/components/ui/Button";
 import PageTransition from "@/components/layout/PageTransition";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { socialLinks } from "@/config/site";
 
-const socialLinks = [
-  { href: "https://github.com/suraj-iimv", label: "GitHub", icon: "↗" },
-  { href: "https://linkedin.com/in/surajkr0501", label: "LinkedIn", icon: "↗" },
-  { href: "mailto:surajkr.iimv@gmail.com", label: "surajkr.iimv@gmail.com", icon: "✉" },
-];
 
 export default function ContactPageClient() {
   const [formState, setFormState] = useState({
@@ -53,11 +49,12 @@ export default function ContactPageClient() {
           <ScrollReveal>
             <div className="max-w-2xl mb-16 md:mb-20">
               <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-content-primary mb-4">
-                Let&apos;s work together
+                Get in touch
               </h1>
               <p className="text-lg text-content-secondary leading-relaxed">
-                Open to collaboration, freelance projects, and conversations about
-                AI, automation, and creative technology.
+                I&apos;m open to internships, consulting and freelance projects, and
+                to conversations about strategy and AI. Send a note and I&apos;ll
+                reply as soon as I can.
               </p>
             </div>
           </ScrollReveal>

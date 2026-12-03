@@ -49,11 +49,10 @@ export default function WritingPage() {
           <ScrollReveal>
             <div className="mb-20">
               <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-content-primary mb-4">
-                Reflections
+                Writing
               </h1>
               <p className="text-lg text-content-secondary leading-relaxed max-w-2xl">
-                Observations on AI, product thinking, experimentation, and the
-                practice of building systems that evolve.
+                Notes on AI, building things, and how I think about problems.
               </p>
             </div>
           </ScrollReveal>
@@ -96,7 +95,7 @@ export default function WritingPage() {
               <section>
                 <ScrollReveal>
                   <h2 className="text-sm font-medium uppercase tracking-[0.2em] text-content-tertiary mb-8 border-b border-border pb-4">
-                    Other Reflections
+                    More writing
                   </h2>
                 </ScrollReveal>
                 

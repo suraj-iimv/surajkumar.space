@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { profile } from "@/config/site";
 
-const socialLinks = [
-  { href: "https://github.com/suraj-iimv", label: "GitHub" },
-  { href: "https://linkedin.com/in/surajkr0501", label: "LinkedIn" },
-  { href: "mailto:surajkr.iimv@gmail.com", label: "Email" },
+const footerLinks = [
+  { href: profile.github, label: "GitHub" },
+  { href: profile.linkedin, label: "LinkedIn" },
+  { href: `mailto:${profile.email}`, label: "Email" },
 ];
 
 export default function Footer() {
@@ -30,10 +31,16 @@ export default function Footer() {
             >
               Terms
             </Link>
+            <Link
+              href="/lab"
+              className="text-xs text-content-tertiary hover:text-content-primary transition-colors duration-normal ease-out-expo"
+            >
+              Lab
+            </Link>
           </nav>
         </div>
         <nav aria-label="Social links" className="flex items-center gap-6">
-          {socialLinks.map((link) => (
+          {footerLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}

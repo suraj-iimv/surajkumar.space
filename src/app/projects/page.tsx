@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { generatePageMetadata } from "@/lib/metadata";
 import { getAllProjects } from "@/lib/mdx";
 import ProjectCard from "@/components/projects/ProjectCard";
@@ -7,7 +8,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 export const metadata = generatePageMetadata({
   title: "Projects",
   description:
-    "Implementations exploring modular architecture and the practical application of intelligent systems.",
+    "Small AI tools I built to learn how they work, with notes on what each one taught me.",
 });
 
 export default function ProjectsPage() {
@@ -24,8 +25,8 @@ export default function ProjectsPage() {
                 Projects
               </h1>
               <p className="text-lg text-content-secondary leading-relaxed">
-                A collection of digital product experiments — exploring AI systems,
-                automation tools, and interactive experiences.
+                Small AI tools I built to learn how they work. Each page explains
+                the problem, how it works, and what I learned.
               </p>
             </div>
           </ScrollReveal>
@@ -38,6 +39,14 @@ export default function ProjectsPage() {
               </ScrollReveal>
             ))}
           </div>
+
+          <p className="mt-16 text-sm text-content-tertiary">
+            Looking for early experiments? See the{" "}
+            <Link href="/lab" className="underline underline-offset-4 hover:text-content-primary">
+              Lab
+            </Link>
+            .
+          </p>
 
           {projects.length === 0 && (
             <p className="text-content-tertiary text-center py-20">

@@ -5,6 +5,7 @@ import { motion, useMotionValue, useTransform, useReducedMotion } from "framer-m
 import AnimatedText from "@/components/ui/AnimatedText";
 import Button from "@/components/ui/Button";
 import { ease } from "@/lib/animations";
+import { profile } from "@/config/site";
 
 function DotGrid() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -73,12 +74,12 @@ export default function Hero() {
             transition={{ duration: 0.5, ease, delay: 0.1 }}
             className="text-sm text-content-tertiary mb-6 tracking-wide"
           >
-            Suraj Kumar — Modular Systems & Research
+            Suraj Kumar · MBA, IIM Visakhapatnam (2025–27)
           </motion.p>
 
           {/* Headline */}
           <AnimatedText
-            text="Building systems that evolve."
+            text="Thinking in structures. Learning with AI."
             className="text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.1] tracking-tight text-content-primary"
             delay={0.2}
           />
@@ -90,7 +91,7 @@ export default function Hero() {
             transition={{ duration: 0.6, ease, delay: 0.8 }}
             className="mt-6 text-lg md:text-xl text-content-secondary max-w-xl leading-relaxed"
           >
-            Observations on systems architecture, modular workflows, and the design of calm digital environments.
+            {profile.summary}
           </motion.p>
 
           {/* CTAs */}
@@ -103,9 +104,14 @@ export default function Hero() {
             <Button href="/projects" size="large">
               View Projects
             </Button>
-            <Button href="/lab" variant="ghost" size="large">
-              Explore Lab
+            <Button href="/contact" variant="ghost" size="large">
+              Get in Touch
             </Button>
+            {profile.resumeUrl && (
+              <Button href={profile.resumeUrl} variant="ghost" size="large">
+                Download Resume
+              </Button>
+            )}
           </motion.div>
         </div>
       </div>

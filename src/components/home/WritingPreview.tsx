@@ -16,8 +16,8 @@ export default function WritingPreview({ articles }: WritingPreviewProps) {
       <div className="max-w-6xl mx-auto px-6">
         <ScrollReveal>
           <SectionHeading
-            title="Reflections"
-            subtitle="The philosophy of systems architecture, modular reasoning, and technical evolution."
+            title="Writing"
+            subtitle="Notes on AI, building things, and how I think about problems."
             viewAllHref="/writing"
           />
         </ScrollReveal>
@@ -52,20 +52,6 @@ export default function WritingPreview({ articles }: WritingPreviewProps) {
           ))}
         </div>
 
-        <ScrollReveal delay={0.4}>
-          <div className="mt-16 pt-8 border-t border-border/30">
-            <p className="text-sm text-content-tertiary italic">
-              Exploring the foundational logic of a{" "}
-              <Link
-                href="/about"
-                className="text-content-secondary hover:text-content-primary transition-colors underline underline-offset-4 decoration-border/50 hover:decoration-content-primary"
-              >
-                living ecosystem
-              </Link>
-              .
-            </p>
-          </div>
-        </ScrollReveal>
       </div>
     </section>
   );

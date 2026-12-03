@@ -14,10 +14,10 @@ interface CommandItem {
 const items: CommandItem[] = [
   // Pages
   { label: "Home", href: "/", group: "Pages" },
-  { label: "Projects", href: "/projects", group: "Pages" },
-  { label: "Lab", href: "/lab", group: "Pages" },
-  { label: "Writing", href: "/writing", group: "Pages" },
   { label: "About", href: "/about", group: "Pages" },
+  { label: "Projects", href: "/projects", group: "Pages" },
+  { label: "Writing", href: "/writing", group: "Pages" },
+  { label: "Lab", href: "/lab", group: "Pages" },
   { label: "Contact", href: "/contact", group: "Pages" },
   { label: "Privacy Policy", href: "/privacy", group: "Pages" },
   { label: "Terms of Service", href: "/terms", group: "Pages" },

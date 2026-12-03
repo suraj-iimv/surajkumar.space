@@ -8,11 +8,11 @@ export default function ContactCTA() {
         <ScrollReveal>
           <div className="text-center max-w-xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-content-primary mb-4">
-              Let&apos;s build something together.
+              Let&apos;s talk.
             </h2>
             <p className="text-content-secondary text-base md:text-lg mb-10 leading-relaxed">
-              Open to collaboration, freelance projects, and conversations about
-              AI, automation, and creative technology.
+              I&apos;m looking for internships and consulting or freelance projects,
+              and I&apos;m always happy to talk about strategy and AI.
             </p>
             <Button href="/contact" size="large">
               Get in Touch
