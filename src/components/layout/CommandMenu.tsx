@@ -16,6 +16,7 @@ const items: CommandItem[] = [
   { label: "Home", href: "/", group: "Pages" },
   { label: "About", href: "/about", group: "Pages" },
   { label: "Projects", href: "/projects", group: "Pages" },
+  { label: "Teardowns", href: "/teardowns", group: "Pages" },
   { label: "Writing", href: "/writing", group: "Pages" },
   { label: "Lab", href: "/lab", group: "Pages" },
   { label: "Contact", href: "/contact", group: "Pages" },
@@ -24,6 +25,7 @@ const items: CommandItem[] = [
   // Projects
   { label: "Hate Speech Detector", href: "/projects/hate-speech-detector", group: "Projects" },
   { label: "Mood-Based Movie Agent", href: "/projects/mood-movie-agent", group: "Projects" },
+  { label: "Eternal vs Swiggy teardown", href: "/teardowns/eternal-vs-swiggy", group: "Teardowns" },
   // Writing
   { label: "Building AI Systems That Feel Human", href: "/writing/building-ai-systems-that-feel-human", group: "Writing" },
   { label: "Why Experimentation Matters", href: "/writing/why-experimentation-matters", group: "Writing" },

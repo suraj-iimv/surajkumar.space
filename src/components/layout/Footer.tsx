@@ -32,6 +32,12 @@ export default function Footer() {
               Terms
             </Link>
             <Link
+              href="/teardowns"
+              className="text-xs text-content-tertiary hover:text-content-primary transition-colors duration-normal ease-out-expo"
+            >
+              Teardowns
+            </Link>
+            <Link
               href="/lab"
               className="text-xs text-content-tertiary hover:text-content-primary transition-colors duration-normal ease-out-expo"
             >

@@ -1,0 +1,45 @@
+---
+title: "Company Teardowns"
+description: "Interactive, consultant-style breakdowns of how Indian consumer-tech companies make money, starting with Eternal vs Swiggy."
+tags: ["Strategy", "Unit Economics", "Next.js", "SVG Charts"]
+status: "live"
+type: "embedded"
+featured: true
+liveUrl: "/teardowns/eternal-vs-swiggy"
+image: "/images/projects/company-teardowns.png"
+year: "2026"
+---
+
+<CaseStudyOverview>
+A teardown is a short, structured breakdown of how a company makes money. It starts with the answer, shows the numbers behind it, and ends with what I would do. The first one compares Eternal (Zomato and Blinkit) with Swiggy (Swiggy and Instamart) using their July to September 2026 results. It is written for anyone who wants the story behind the results without reading two shareholder letters.
+</CaseStudyOverview>
+
+<CaseStudyProblem>
+Company results are long documents. The real story is in the unit economics, and it is buried. The two companies also report on different bases: one on order value after discounts, the other before. Placing the headline numbers side by side can mislead.
+</CaseStudyProblem>
+
+<CaseStudyDecisions>
+### Answer first
+The page opens with a three-line verdict, then lets the reader dig into the evidence section by section.
+
+### Per-order economics as the centrepiece
+Reported totals hide the real difference. Dividing by orders shows what one delivery earns after direct costs and after overheads. That is where the gap between Blinkit and Instamart becomes clear: it comes mostly from scale, not from what each order earns.
+
+### Estimates are labelled
+Numbers I derived myself carry an Estimate tag, with the working shown in a collapsible section.
+
+### A scenario model
+Three sliders let readers test their own assumptions for Instamart: orders, contribution per order and overheads. It is clearly marked as a scenario, not a forecast.
+
+<TechnicalHighlight title="Checking the model against the company">
+  At Swiggy's own target of ₹30 contribution per order, the overheads I derived need about 268 million orders a quarter to break even. Swiggy's guidance is 250 to 300 million. The two agree, which gives me some confidence in the derived figures.
+</TechnicalHighlight>
+</CaseStudyDecisions>
+
+<CaseStudyLessons>
+Comparability matters more than size. Eternal books the full value of goods sold on Blinkit, while Swiggy reports a marketplace-style revenue, so reported revenue says little about who is bigger. Order value is the fairer measure, and even that differs between the two companies. A comparison is only as good as the basis it uses.
+</CaseStudyLessons>
+
+<CaseStudyFuture>
+Update each teardown after quarterly results and add more companies to the series.
+</CaseStudyFuture>
